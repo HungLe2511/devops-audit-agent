@@ -1,0 +1,10 @@
+# File này được new-instance.sh ghi đè. Nếu bạn thấy giá trị placeholder nghĩa là
+# instance được tạo bằng cp thủ công — sửa cho đúng hoặc chạy lại new-instance.sh.
+instance: PLACEHOLDER
+system_name: "PLACEHOLDER"
+created: 1970-01-01
+framework_version: 0.0.0
+schema_versions:
+  check-entry: 1.0.0
+  inventory-doc: 1.0.0
+  report: 1.0.0

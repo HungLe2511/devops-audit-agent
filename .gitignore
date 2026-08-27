@@ -1,0 +1,23 @@
+# ── Python ──────────────────────────────────────────
+__pycache__/
+*.py[cod]
+
+# ── OS / editor ─────────────────────────────────────
+.DS_Store
+*~
+*.swp
+.idea/
+.vscode/
+.claude/settings.local.json
+
+# ── Local working state ─────────────────────────────
+/.audit-current
+
+# ── Dữ liệu audit: một lần audit = một thư mục ──────
+# framework/ là logic tái dùng; dữ liệu instance KHÔNG version-control.
+# Khung tham chiếu ở framework/templates/instance/. Cần commit một instance
+# đã làm sạch thì dùng: git add -f instances/<tên>
+/instances/
+
+# ── Tàn dư root-owned từ lần chạy survey cũ ─────────
+/logs.stale-root-owned/

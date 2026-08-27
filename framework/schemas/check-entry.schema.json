@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devops-audit/schemas/check-entry.schema.json",
+  "title": "check-entry",
+  "description": "Một dòng trong instances/<name>/logs/checks.jsonl — kết quả của một check khảo sát. Producer: layer1 surveyor qua framework/scripts/checks/_lib.sh. Consumer: layer2 synthesizer, layer3 system-profiler, rollup.py, validate.sh.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "instance", "ts", "run_id", "host",
+    "domain", "check", "status", "cmd", "raw", "summary"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Version của chính schema này. Khớp SCHEMA_CHECK_ENTRY trong versions.env."
+    },
+    "instance": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "Tên instance (= tên thư mục dưới instances/)."
+    },
+    "ts": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC ISO-8601, thời điểm ghi dòng log này."
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[0-9]{8}T[0-9]{6}Z-[0-9]+$",
+      "description": "Định danh 1 lần chạy script: <YYYYMMDDThhmmssZ>-<pid>. Mọi check trong cùng lần chạy share run_id."
+    },
+    "host": {
+      "type": "string",
+      "minLength": 1,
+      "description": "hostname -f của máy nơi check được chạy."
+    },
+    "domain": {
+      "type": "string",
+      "enum": ["systemd", "docker", "k8s", "net", "observability", "iac"],
+      "description": "Khu vực khảo sát. 'net' dành cho dòng do synthesis/thủ công ghi (không có surveyor riêng)."
+    },
+    "check": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$",
+      "description": "Slug ngắn, ổn định giữa các lần chạy, duy nhất trong domain. Cũng là tên file raw."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["ok", "denied", "error", "skipped", "partial"],
+      "description": "ok=thành công · denied=thiếu quyền · error=lỗi khác · skipped=không có tool · partial=một phần bị chặn nhưng vẫn có dữ liệu."
+    },
+    "cmd": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Lệnh đã chạy, nguyên văn (đã escape cho JSON)."
+    },
+    "raw": {
+      "type": "string",
+      "pattern": "^logs/raw/[a-z0-9]+/[a-z0-9][a-z0-9._-]*\\.txt$",
+      "description": "Đường dẫn TƯƠNG ĐỐI (so với instance root) tới output thô."
+    },
+    "summary": {
+      "type": "string",
+      "description": "Một dòng người đọc được — con số/kết luận chính, KHÔNG phải toàn bộ output."
+    }
+  }
+}

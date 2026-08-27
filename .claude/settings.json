@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(bash framework/scripts/new-instance.sh:*)",
+      "Bash(bash framework/scripts/use-instance.sh:*)",
+      "Bash(bash framework/scripts/validate.sh:*)",
+      "Bash(bash framework/scripts/checks/:*)",
+      "Bash(python3 framework/scripts/rollup.py:*)",
+      "Bash(jq:*)"
+    ]
+  }
+}

@@ -58,3 +58,4 @@ instances/
 - Nếu Claude Code không nhận agent trong thư mục con của `.claude/agents/`: thay symlink
   thư mục bằng symlink từng file (`for f in framework/agents/**/*.md; do ln -s ...`).
 - `.audit-current` (ở repo root) giữ tên instance đang active; `use-instance.sh` cập nhật nó.
+# devops-audit-agent
